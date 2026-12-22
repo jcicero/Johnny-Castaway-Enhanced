@@ -122,7 +122,7 @@ func cfgFileRead(cfg *TConfig) {
 	cfg.UseMesa = false
 	cfg.MultiInstance = false
 	cfg.Widescreen = false
-	cfg.FilterMode = 0
+	cfg.FilterMode = 4 // Smart Dither: blends dithered areas, keeps outlines and text sharp
 	cfg.Scanlines = false
 	cfg.SilentTime = false
 	cfg.SilentStart = 2200

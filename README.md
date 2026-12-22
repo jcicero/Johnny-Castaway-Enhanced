@@ -34,6 +34,36 @@ On Windows, run `JohnnyCastaway.exe` to watch the animation or use `JohnnyCastaw
 
 The original game resource files are required; this repository documents the engine and its improvements, not a redistribution of copyrighted original assets. Consult the original project and its licensing terms before obtaining or using any game resources.
 
+### 🪟 Using it as a screensaver on Windows 11
+
+1. **Build or obtain `JohnnyCastaway.scr`.** Run `build.bat` (it produces both `JohnnyCastaway.exe` and `JohnnyCastaway.scr`). Building requires Go, a C compiler (such as [w64devkit](https://github.com/skeeto/w64devkit)) and the original game resources placed in an `assets/` folder (`RESOURCE.MAP` and `RESOURCE.001`). Everything, including the sounds, is embedded in the file, so no other files are needed at runtime.
+2. **Install it.** Right-click `JohnnyCastaway.scr` and choose **Install**. Windows asks for administrator permission and copies the file to `C:\Windows\System32` (a `.scr` only appears in the screensaver list when it is stored there), then opens the *Screen Saver Settings* window. Alternatively, copy the file to `C:\Windows\System32` manually from an elevated Explorer window.
+3. **Select it.** If the settings window did not open, go to **Settings > Personalization > Lock screen > Screen saver** (or press `Win + R` and run `control desk.cpl,,1`). Pick **JohnnyCastaway** in the list.
+4. **Set the idle time.** Choose how many minutes of inactivity must pass before it starts, then click **Apply**. Use **Preview** to try it; moving the mouse or pressing **Escape** closes it.
+5. **Configure it (optional).** Click **Settings...** in that window, or run `JohnnyCastaway.exe /c`, to change sound, silent hours, widescreen, the scaling filter, multi-monitor behavior and more. The default scaling filter is **Smart Dither**, which softens the dithered areas and keeps outlines sharp; choose **Sharp Bilinear** or **Nearest** there if you prefer. Preferences are saved to `%USERPROFILE%\.johnny_castaway_2026`.
+
+Tips:
+
+* **Password on wake:** the *On resume, display logon screen* checkbox in the Windows dialog controls the lock; it is separate from the in-app option.
+* **Try it without installing:** run `JohnnyCastaway.exe` (Escape or mouse movement exits) or `JohnnyCastaway.scr /s`.
+* **Uninstall:** select another screensaver (or *None*) in the settings window, then delete `C:\Windows\System32\JohnnyCastaway.scr` with administrator rights.
+* **Distribution:** ship only the `.scr`/`.exe`. Do not bundle an unverified `opengl32.dll`: Windows loads DLLs from the executable's folder first, so a replaced DLL would run inside the screensaver. The *Use Software OpenGL (Mesa)* option exists for machines with problematic GPU drivers.
+
+### 🇧🇷 Como usar como protetor de tela no Windows 11 (Português)
+
+1. **Gere ou obtenha o `JohnnyCastaway.scr`.** Execute o `build.bat` (ele cria o `JohnnyCastaway.exe` e o `JohnnyCastaway.scr`). Para compilar são necessários Go, um compilador C (como o [w64devkit](https://github.com/skeeto/w64devkit)) e os recursos originais do jogo em uma pasta `assets/` (`RESOURCE.MAP` e `RESOURCE.001`). Tudo, inclusive os sons, fica embutido no arquivo, então nenhum outro arquivo é necessário para executar.
+2. **Instale.** Clique com o botão direito em `JohnnyCastaway.scr` e escolha **Instalar**. O Windows pede permissão de administrador e copia o arquivo para `C:\Windows\System32` (um `.scr` só aparece na lista de protetores de tela quando está nessa pasta); em seguida abre a janela *Configurações do Protetor de Tela*. Como alternativa, copie o arquivo manualmente para `C:\Windows\System32` com o Explorer em modo administrador.
+3. **Selecione.** Se a janela não abrir, vá em **Configurações > Personalização > Tela de bloqueio > Proteção de tela** (ou pressione `Win + R` e execute `control desk.cpl,,1`) e escolha **JohnnyCastaway** na lista.
+4. **Defina o tempo de inatividade.** Escolha quantos minutos sem uso antes de iniciar e clique em **Aplicar**. Use **Visualizar** para testar; mover o mouse ou pressionar **Esc** fecha o protetor.
+5. **Configure (opcional).** Clique em **Configurações...** nessa janela, ou execute `JohnnyCastaway.exe /c`, para ajustar som, horário silencioso, widescreen, filtro de escala, comportamento em vários monitores e mais. O filtro de escala padrão é **Smart Dither**, que suaviza as áreas com dithering e mantém os contornos nítidos; escolha **Sharp Bilinear** ou **Nearest** se preferir. As preferências ficam em `%USERPROFILE%\.johnny_castaway_2026`.
+
+Dicas:
+
+* **Senha ao retomar:** a caixa *Ao retomar, exibir tela de logon* da janela do Windows controla o bloqueio; ela é separada da opção do aplicativo.
+* **Testar sem instalar:** execute `JohnnyCastaway.exe` (Esc ou mover o mouse encerra) ou `JohnnyCastaway.scr /s`.
+* **Desinstalar:** selecione outro protetor de tela (ou *(Nenhum)*) na janela de configurações e apague `C:\Windows\System32\JohnnyCastaway.scr` com direitos de administrador.
+* **Distribuição:** distribua somente o `.scr`/`.exe`. Não inclua uma `opengl32.dll` não verificada: o Windows carrega DLLs primeiro da pasta do executável, então uma DLL trocada rodaria dentro do protetor de tela. A opção *Use Software OpenGL (Mesa)* existe para máquinas com drivers de GPU problemáticos.
+
 ---
 
 ## 🐧 Linux Support (Wayland & X11)
